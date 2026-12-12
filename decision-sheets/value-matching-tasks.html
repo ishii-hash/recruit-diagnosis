@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>価値観マッチングと採用KPI改善の子タスク判断シート</title>
+<meta name="claude:search" content="採用コンサルの支援手順づくりのゴールに足す子タスク候補を、ツリー図とカードで並べた判断シート。各カードで足すかどうか、今やるか置いておくかを選び、答えをコピーして返す。ToDo分解・タスク選択フォームに近い。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mut:light-dark(#5d6575,#9aa6ad);--line:light-dark(#d9dee6,#26343a);--soft:light-dark(#eef4f4,#16242a);--ac:light-dark(#0b5d63,#5cc6cc);--warn:light-dark(#b45309,#f59e0b);--ok:light-dark(#1f7a4d,#7cd3a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+h1{font-size:24px;line-height:1.3;margin:0}
+h2{font-size:16px;margin:0 0 8px}
+.meta{color:var(--mut);font-size:13px;margin-top:4px}
+.meta a{color:var(--ac)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.pillbtn{border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.pillbtn[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+.fig{background:var(--soft);border-radius:10px;padding:12px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--mut);margin:8px 0 0}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.head{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.head input{width:20px;height:20px;margin-top:3px;accent-color:var(--ac);flex:none}
+.tt{font-weight:700;font-size:15px}
+.done{font-size:13px;color:var(--mut)}
+.rec{font-size:11px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);padding:1px 6px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.dep{font-size:11px;font-weight:700;color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);padding:1px 6px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.opts{display:flex;flex-wrap:wrap;gap:6px;padding-left:30px}
+.opt{border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;min-height:34px}
+.opt[aria-checked=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);font-weight:700}
+.opt.sp{border-style:dashed}
+.opt.sp[aria-checked=true]{border-style:solid;border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.modes{display:inline-flex;gap:4px;flex-wrap:wrap}
+.mode{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:700;padding:3px 9px;cursor:pointer}
+.mode[aria-checked=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+.note{padding-left:30px}
+input[type=text],textarea{width:100%;border:1px dashed var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:16px;padding:6px 10px}
+textarea{min-height:48px;resize:vertical}
+.list{display:flex;flex-direction:column;gap:10px}
+.go{font-weight:700;margin:10px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.btn{border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:8px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.st{font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
+#answer{width:100%;margin-top:8px;font-family:ui-monospace,monospace;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:inherit;padding:8px 10px}
+details summary{cursor:pointer;font-weight:700;color:var(--ac)}
+details .sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:14px;margin:0 0 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <div class="top">
+      <div>
+        <h1>このタスクを「価値観マッチングと採用KPI改善の支援手順を整える」の下に足すか？</h1>
+        <div class="meta">2026-12-11 ・ <a href="https://www.addness.com/goals/ad4afab2-d719-4149-8327-b380dbe0f4cf">価値観マッチングと採用KPI改善の支援手順を整える</a></div>
+      </div>
+      <button type="button" class="pillbtn" id="splitAll" aria-pressed="false">⚡ 質問ごとに判断シートを出し直す</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>流れ：つなぐ型 → 測る型 → 1社で試す → 手順書に</h2>
+    <div class="fig">
+      <svg viewBox="0 0 960 300" role="img" aria-label="タスクの流れ図">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g font-size="14" font-family="inherit">
+          <g style="color:var(--ac)">
+            <rect x="10" y="20" width="200" height="66" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="110" y="47" text-anchor="middle" fill="currentColor" font-weight="700">1 価値観→人物像→</text>
+            <text x="110" y="68" text-anchor="middle" fill="currentColor" font-weight="700">メッセージのワークシート</text>
+            <rect x="10" y="190" width="200" height="66" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="110" y="217" text-anchor="middle" fill="currentColor" font-weight="700">3 歩留まり・単価・期間の</text>
+            <text x="110" y="238" text-anchor="middle" fill="currentColor" font-weight="700">効果検証シート</text>
+          </g>
+          <g style="color:var(--mut)">
+            <rect x="260" y="20" width="190" height="66" rx="8" fill="none" stroke="currentColor"/>
+            <text x="355" y="47" text-anchor="middle" fill="var(--ink)">2 面接質問と</text>
+            <text x="355" y="68" text-anchor="middle" fill="var(--ink)">価値観の評価シート</text>
+            <rect x="260" y="190" width="190" height="66" rx="8" fill="none" stroke="currentColor"/>
+            <text x="355" y="217" text-anchor="middle" fill="var(--ink)">4 落ち所ごとの</text>
+            <text x="355" y="238" text-anchor="middle" fill="var(--ink)">改善手順書</text>
+            <rect x="500" y="105" width="190" height="66" rx="8" fill="none" stroke="currentColor"/>
+            <text x="595" y="132" text-anchor="middle" fill="var(--ink)">5 既存顧客1社で試し</text>
+            <text x="595" y="153" text-anchor="middle" fill="var(--ink)">前後の数字を事例に</text>
+            <rect x="740" y="105" width="210" height="66" rx="8" fill="none" stroke="currentColor"/>
+            <text x="845" y="132" text-anchor="middle" fill="var(--ink)">6 支援手順を</text>
+            <text x="845" y="153" text-anchor="middle" fill="var(--ink)">ナレッジ1本にまとめる</text>
+            <path d="M210 53H256" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path d="M210 223H256" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path d="M450 53C480 53 480 120 496 128" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path d="M450 223C480 223 480 158 496 150" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+            <path d="M690 138H736" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+          </g>
+          <g style="color:var(--warn)">
+            <rect x="500" y="250" width="290" height="40" rx="8" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>
+            <text x="645" y="275" text-anchor="middle" fill="currentColor">7 採用サイト診断.ai に一貫性チェックを足す</text>
+            <path d="M595 248V175" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+          </g>
+          <text x="10" y="128" fill="var(--mut)" font-size="12">色＝今やる　灰＝置いておく</text>
+          <text x="10" y="146" fill="var(--mut)" font-size="12">点線＝おまけ（入口の集客に使える）</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">「つなぐ型（1）」と「測る型（3）」を先に作り、1社で試してから手順書にまとめる。兄弟ゴールの「ファネル×ボトルネック診断表」「タッチポイント改善メニュー」とは重ねず、そちらを使う側に回しています。</p>
+  </div>
+
+  <div class="box">
+    <h2>足すタスク（親：価値観マッチングと採用KPI改善の支援手順を整える）</h2>
+    <div class="list" id="cards"></div>
+  </div>
+
+  <div class="box">
+    <label for="extra" style="font-weight:700;display:block;margin-bottom:4px">追加の指示（任意）</label>
+    <textarea id="extra" placeholder="タイトルの直し・やり方の希望などがあれば"></textarea>
+    <p class="go">おすすめのままなら「go」とだけ返してください。変えた時は「答えをコピー」を貼ってください。</p>
+    <div class="bar">
+      <button class="btn" id="copy" type="button">答えをコピー</button>
+      <span class="st" id="st">すべておすすめのまま</span>
+    </div>
+    <textarea id="answer" rows="3" readonly aria-label="答え"></textarea>
+  </div>
+
+  <details class="box">
+    <summary>くわしく（どこから・掛け合わせ・最初の一手／削ったもの）</summary>
+    <div class="sec">
+      <h3>理想と現状の差</h3>
+      <p>理想：価値観・求める人物像・採用メッセージをつなぎ、応募〜採用の歩留まりと費用対効果を改善する実行手順がまとまっている。<br>
+      現状：考え方は過去の会話で検討済み。顧客別の標準手順・測る型・事例は Addness にまだ無い（ゴール本文、親ゴール本文、ナレッジ検索で確認）。</p>
+      <div class="scroll"><table>
+        <tr><th>課題</th><th>止まっている理由</th><th>根拠</th></tr>
+        <tr><td>a 価値観→人物像→メッセージをつなぐ型が無い</td><td>対応が決まっていない（考え方はあるが、顧客と一緒に埋める形が無い）</td><td>事実：ゴール本文「標準支援手順は未整理」。方程式の骨子に「おダシ」「心・技・体」「3C・VRIO」はあるが記入用の型は無い</td></tr>
+        <tr><td>b 歩留まり・応募単価・採用単価・採用期間を毎月測る型が無い</td><td>原因が分からない（測っていないので、どこが落ちているか分からない）</td><td>事実：「応募単価」「効果検証」でゴール検索0件。リファラル側に KPI 型のタスクはあるがリファラル専用</td></tr>
+        <tr><td>c 価値観マッチングが選考（面接・評価）に落ちていない</td><td>対応が決まっていない</td><td>推測：方程式のボトルネック表で「入社後に離職→価値観マッチ」とあるが、選考側の道具は見当たらない</td></tr>
+        <tr><td>d 落ち所ごとの打ち手・手順が手順書になっていない</td><td>決まったが動いていない（診断表タスクは置いてあるが理想が空・未着手）</td><td>事実：「採用ファネル×ボトルネック診断表を作る」理想が空</td></tr>
+        <tr><td>e 実顧客で試した事例が無い（本人は口にしていない）</td><td>動いているが成果が無い（成果を確かめていない）</td><td>事実：親ゴール本文「CRM・議事録に顧客事例が未登録」。方程式の診断シートも「実績データで未検証」</td></tr>
+      </table></div>
+    </div>
+    <div class="sec">
+      <h3>タスクごとの中身</h3>
+      <div class="scroll"><table>
+        <tr><th>#</th><th>どこから</th><th>掛け合わせ</th><th>最初の一手</th></tr>
+        <tr><td>1</td><td>課題a・理想の「価値観・人物像・メッセージをつなぎ」</td><td>方程式の「おダシ」「心・技・体」「3C・VRIO」と採用マーケ5要素（ターゲット・コンセプト）を設問にそのまま流用。顧客ペルソナ（梁山泊）ナレッジを記入例に使う</td><td>AIが設問案と記入例1社分（架空の中小企業）を下書き。本人は設問の取捨だけ</td></tr>
+        <tr><td>2</td><td>課題c</td><td>1で出した価値観の言葉から、行動質問（過去の行動を聞く）と5段階の評価基準を自動で作る</td><td>AIが1の記入例から面接質問10問と評価シートを下書き</td></tr>
+        <tr><td>3</td><td>課題b・理想の「歩留まりと費用対効果」</td><td>方程式のファネル数値例（表示→閲覧5%→応募完了…→入社）を初期のベンチマークに。リファラルの「KPIと効果測定の型」と指標名をそろえ、1枚で両方測れるようにする</td><td>AIが指標の定義・計算式・入力欄のスプレッドシートを作る</td></tr>
+        <tr><td>4</td><td>課題d</td><td>方程式の「ファネル×ボトルネック診断表」で見つけた落ち所に、1・2・3のどれを当てるかを書く（診断＝方程式側、打ち手＝こちら側に分担）</td><td>診断表ができるまで待つ。先に作る時は方程式骨子の8課題表を土台に下書き</td></tr>
+        <tr><td>5</td><td>課題e</td><td>採用サイト診断.ai の結果を「導入前」の記録に使える</td><td>本人が候補1社を選ぶ（AIは既存顧客の一覧から候補を出す）</td></tr>
+        <tr><td>6</td><td>理想そのもの（手順をまとめる）</td><td>1〜5の成果物をリンクで束ね、提案書・伴走シート（コンサルメニュー体系化）から参照できるようにする</td><td>5の結果が出てから、AIが Addness のナレッジに下書き</td></tr>
+        <tr><td>7</td><td>掛け合わせから（本人は口にしていない）</td><td>このリポジトリの採用サイト診断.ai に「価値観・人物像・メッセージの一貫性」の採点項目を足すと、無料診断がそのままこの支援の入口になる</td><td>AIが analyze.js のプロンプトに採点項目を足す案を出す</td></tr>
+      </table></div>
+      <p>並べ方：全部並べる。手順が見えていて、1と3は独立に進められるため。</p>
+    </div>
+    <div class="sec">
+      <h3>削ったもの</h3>
+      <ul>
+        <li>「価値観マッチングの考え方を整理する」→ 過去に検討済みで、終わりが物にならない</li>
+        <li>「採用ファネル×ボトルネック診断表を作る」→ 「採用力の方程式」の子に既にある</li>
+        <li>「タッチポイントごとの改善メニューを作る」→ 「コンサルメニュー体系化」の子に既にある</li>
+        <li>「KPIを決める」→ 決めるだけで終わる。3（シートを作る）に含めた</li>
+      </ul>
+    </div>
+  </details>
+</div>
+<script>
+{
+const TASKS=[
+ {id:"t1",t:"価値観→求める人物像→採用メッセージを一気通貫で埋めるワークシートを作る",d:"ヒアリング設問つきのシート1本と、記入例1社分",pick:true,when:"now",rec:true},
+ {id:"t2",t:"求める人物像から面接質問と価値観の評価シートを作る",d:"面接質問10問と、5段階の評価基準つきシート",pick:true,when:"later"},
+ {id:"t3",t:"歩留まり・応募単価・採用単価・採用期間を毎月記録する効果検証シートを作る",d:"指標の定義・計算式・ベンチマーク欄・推移グラフつきのスプレッドシート1枚",pick:true,when:"now",rec:true},
+ {id:"t4",t:"歩留まりの落ち所ごとに打ち手と実行手順を並べた改善手順書を作る",d:"落ち所×打ち手×効く指標の一覧と、打ち手ごとの手順",pick:true,when:"later",dep:"診断表のあと"},
+ {id:"t5",t:"既存顧客1社でワークシートと効果検証シートを試し、前後の数字を事例にまとめる",d:"1社分の導入前後の数字と、事例1枚",pick:true,when:"later"},
+ {id:"t6",t:"試した結果を、価値観マッチングと採用KPI改善の支援手順としてナレッジ1本にまとめる",d:"Addness のナレッジ1本（成果物へのリンクつき）",pick:true,when:"later"},
+ {id:"t7",t:"採用サイト診断.ai に「価値観・人物像・メッセージの一貫性」の採点項目を足す",d:"診断結果に一貫性のスコアとコメントが出る",pick:false,when:"later"}
+];
+const S={};let prev=null;const $=id=>document.getElementById(id);
+const def=()=>TASKS.forEach(k=>{S[k.id]=k.pick?"add":"skip";S[k.id+"_w"]=k.when;S[k.id+"_m"]="auto";S[k.id+"_n"]=""});
+def();S.extra="";
+try{const s=JSON.parse(localStorage.getItem("vm-tasks-20261211")||"null");if(s)Object.assign(S,s)}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ $("cards").innerHTML=TASKS.map((k,i)=>{
+  const v=S[k.id],on=v==="add";
+  const o=(val,lab,cls="")=>`<button type="button" class="opt ${cls}" data-k="${k.id}" data-v="${val}" aria-checked="${v===val||(val===S[k.id+'_w']&&on)}">${lab}</button>`;
+  const modes=v==="split"?`<span class="modes">${[["auto","自動（AIが判断）"],["split","↗ 別スレッドで"],["same","このスレッドで"]].map(([m,l])=>`<button type="button" class="mode" data-k="${k.id}" data-m="${m}" aria-checked="${S[k.id+'_m']===m}">${l}</button>`).join("")}</span>`:"";
+  return `<div class="card ${on?"on":""}">
+   <label class="head"><input type="checkbox" data-c="${k.id}" ${on?"checked":""}><span><span class="tt">${i+1}. ${esc(k.t)}</span>${k.rec?'<span class="rec">おすすめ</span>':""}${k.dep?`<span class="dep">${k.dep}</span>`:""}<br><span class="done">→ ${esc(k.d)}</span></span></label>
+   <div class="opts">${o("now","今やる")}${o("later","置いておく")}<button type="button" class="opt sp" data-k="${k.id}" data-v="split" aria-checked="${v==="split"}">この質問用に判断シートをもう一度出す</button>${modes}<button type="button" class="opt" data-k="${k.id}" data-v="other" aria-checked="${v==="other"}">その他</button></div>
+   <div class="note"><input type="text" id="${k.id}-n" data-n="${k.id}" placeholder="${v==="other"?"「その他」の答えを一言で":"補足があれば一言（任意）"}" value="${esc(S[k.id+'_n'])}"></div>
+  </div>`}).join("");
+ status();
+}
+function allRec(){return TASKS.every(k=>S[k.id]===(k.pick?"add":"skip")&&S[k.id+"_w"]===k.when&&!S[k.id+"_n"].trim())&&!S.extra.trim()}
+function allSplit(){return TASKS.every(k=>S[k.id]==="split"&&S[k.id+"_m"]==="split")}
+function ans(){
+ if(allSplit())return "全タスクを別スレッドに分けて、タスクごとに判断シートを出し直してください"+(S.extra.trim()?" / 追加の指示："+S.extra.trim():"");
+ const a=TASKS.map((k,i)=>{const v=S[k.id],n=S[k.id+"_n"].trim();let l;
+  if(v==="add")l="足す・"+(S[k.id+"_w"]==="now"?"今やる":"置いておく");else if(v==="skip")l="足さない";else if(v==="other")l="その他";
+  else l={auto:"判断シートをもう一度出す（自動）",split:"別スレッドで判断シートをもう一度出す",same:"このスレッドで判断シートをもう一度出す"}[S[k.id+"_m"]];
+  return (i+1)+" "+l+(n?"（"+n+"）":"")}).join(" / ");
+ return a+(S.extra.trim()?" / 追加の指示："+S.extra.trim():"");
+}
+function status(){$("st").textContent=allRec()?"すべておすすめのまま（go で確定）":allSplit()?"全タスクを別スレッドで出し直し":"選択を変更済み";$("answer").value=allRec()?"go":ans();
+ const b=$("splitAll");b.setAttribute("aria-pressed",String(allSplit()));b.textContent=allSplit()?"↩ おすすめの選択に戻す":"⚡ 質問ごとに判断シートを出し直す"}
+function save(){try{localStorage.setItem("vm-tasks-20261211",JSON.stringify(S))}catch(e){}}
+$("cards").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;
+ if(b.dataset.m){S[k+"_m"]=b.dataset.m}else{const v=b.dataset.v;if(v==="now"||v==="later"){S[k]="add";S[k+"_w"]=v}else S[k]=v}
+ prev=null;render();save()});
+$("cards").addEventListener("change",e=>{const c=e.target.dataset.c;if(c){S[c]=e.target.checked?"add":"skip";render();save()}});
+$("cards").addEventListener("input",e=>{const n=e.target.dataset.n;if(n){S[n+"_n"]=e.target.value;status();save()}});
+$("extra").value=S.extra;$("extra").addEventListener("input",e=>{S.extra=e.target.value;status();save()});
+$("splitAll").addEventListener("click",()=>{if(allSplit()){if(prev)Object.assign(S,prev);else def();prev=null}else{prev={...S};TASKS.forEach(k=>{S[k.id]="split";S[k.id+"_m"]="split"})}render();save()});
+$("copy").addEventListener("click",()=>{const t=$("answer").value,box=$("answer");let ok=false;try{box.focus();box.select();ok=document.execCommand("copy")}catch(e){}
+ if(ok){$("st").textContent="コピーしました";return}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>$("st").textContent="コピーしました",()=>{box.select();$("st").textContent="下の欄を選択してコピーしてください"});else{box.select();$("st").textContent="下の欄を選択してコピーしてください"}});
+render();
+}
+</script>
+</body>
+</html>
